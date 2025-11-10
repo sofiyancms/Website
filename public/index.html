@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Logivian — Learn & Practice</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <h1 class="brand">Logivian</h1>
+        <nav>
+          <button onclick="showSection('home')">Home</button>
+          <button onclick="showSection('tutorials')">Tutorials</button>
+          <button onclick="showSection('quiz')">Quizzes</button>
+          <button onclick="showSection('chatbot')">Chatbot</button>
+        </nav>
+        <div class="auth">
+          <span id="user-info"></span>
+          <button id="login-btn" onclick="showSection('auth')">Sign in</button>
+          <button id="logout-btn" onclick="logout()" style="display:none">Logout</button>
+        </div>
+      </div>
+    </header>
+    <main class="container">
+      <section id="home" class="active">
+        <div class="hero">
+          <h2>Learn Programming with Logivian</h2>
+          <p>Interactive tutorials, quizzes and a study assistant to help you learn faster.</p>
+          <div class="hero-actions">
+            <button onclick="showSection('tutorials')">Tutorials</button>
+            <button onclick="showSection('quiz')">Quiz</button>
+            <button onclick="showSection('chatbot')">Chatbot</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="auth" class="hidden">
+        <h2>Sign In / Sign Up</h2>
+        <div class="auth-forms">
+          <form id="signup-form" onsubmit="signup(event)">
+            <h3>Create account</h3>
+            <input name="name" placeholder="Full name" required>
+            <input name="email" placeholder="Email" required>
+            <input name="password" placeholder="Password" type="password" required>
+            <button type="submit">Sign up</button>
+          </form>
+
+          <form id="login-form" onsubmit="login(event)">
+            <h3>Already have an account?</h3>
+            <input name="email" placeholder="Email" required>
+            <input name="password" placeholder="Password" type="password" required>
+            <button type="submit">Sign in</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tutorials" class="hidden">
+        <h2>Programming Tutorials</h2>
+        <div id="tutorial-list" class="grid"></div>
+        <div id="admin-tutorials" style="display:none">
+          <h3>Add New Tutorial (Admin)</h3>
+          <form id="new-tutorial-form" onsubmit="createTutorial(event)">
+            <input name="title" placeholder="Title" required>
+            <input name="language" placeholder="Language">
+            <textarea name="content" placeholder="Content"></textarea>
+            <input name="level" placeholder="Level (beginner/intermediate/advanced)">
+            <input name="videoUrl" placeholder="Video URL (suggested)">
+            <button type="submit">Add</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="quiz" class="hidden">
+        <h2>Quizzes</h2>
+        <label>Difficulty:</label>
+        <select id="difficulty" onchange="loadQuiz()">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <div id="quiz-container"></div>
+      </section>
+
+      <section id="chatbot" class="hidden">
+        <div class="chat-card">
+          <div class="chat-card-header">
+            <div class="brand-small">Logivian</div>
+            <h2 class="chat-title">Chatbot</h2>
+          </div>
+          <p class="chat-desc">Ask the chatbot about our programming tutorials or quizzes. Need help? Just ask!</p>
+
+          <div class="chat-window">
+            <div id="chat-box" class="chat-box"></div>
+          </div>
+
+          <div class="chat-controls">
+            <input id="chat-input" placeholder="Type your message..." onkeydown="if(event.key==='Enter') sendMessage()">
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">© Logivian — Learn smarter</div>
+    </footer>
+
+    <!-- Video modal -->
+    <div id="video-modal" class="video-modal hidden">
+      <div class="video-modal-backdrop" onclick="closeVideo()"></div>
+      <div class="video-modal-content">
+        <button class="video-close" onclick="closeVideo()">✕</button>
+        <div id="video-frame" class="video-frame"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
